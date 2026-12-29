@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mods de Minecraft | Portafolio</title>
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#000;--tx:#fff;--ac:#fff;--line:#333;--gris:#aaa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.7 Nunito,system-ui,sans-serif}
+main,header{max-width:980px;margin:auto;padding:24px 20px}
+header{text-align:center;padding-top:72px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(2.6rem,9vw,5.6rem);letter-spacing:-.03em;margin:28px 0 16px}
+h2{font-size:2rem;margin:72px 0 20px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+h3{margin-bottom:4px}
+p,li,figcaption{color:var(--gris)}
+strong,code{color:var(--tx)}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+nav a{color:var(--tx);text-decoration:none;font-weight:700;padding:8px 22px;border:1px solid var(--line);border-radius:99px;transition:background .25s,color .25s,border-color .25s}
+nav a:hover{border-color:#fff}
+nav a[aria-current]{background:#fff;color:#000;border-color:#fff}
+.boss{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:28px;margin:20px 0}
+.boss img{max-width:100%;max-height:300px;margin:auto;display:block}
+.formas{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+figure{margin:0;text-align:center;border:1px solid var(--line);border-radius:20px;padding:20px;flex:1 1 300px}
+figure img{width:260px;max-width:100%}
+.barra{display:block;width:100%;max-width:600px;margin:14px auto;image-rendering:pixelated}
+@media(max-width:640px){.boss{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){
+header>*{animation:entra .9s both}
+header h1{animation-delay:.15s}header p{animation-delay:.3s}
+.boss img,figure img:not([src$=webp]){animation:flota 5s ease-in-out infinite}
+.boss,figure{transition:transform .3s,border-color .3s,box-shadow .3s}
+.boss:hover,figure:hover{transform:translateY(-6px);border-color:#fff;box-shadow:0 0 32px #ffffff22}
+.js .ver{opacity:0;translate:0 40px;transition:opacity .7s,translate .7s,transform .3s}
+.js .ver.on{opacity:1;translate:0 0}
+}
+@keyframes entra{from{opacity:0;translate:0 24px}}
+@keyframes flota{50%{translate:0 -10px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+<nav><a href="#proyectos">Proyectos</a><a href="#modelos">Modelos</a><a href="#animaciones">Animaciones</a></nav>
+<h1>Desarrollo de mods para Minecraft</h1>
+<p>Hago mods de eventos para servidores en Java con Forge y GeckoLib. Mi proyecto destacado es <strong>patosafio2</strong>, con unas 11.000 líneas de Java.</p>
+</header>
+<main><section id="proyectos"><h2 id="juegos">Minijuegos y eventos</h2>
+<h3>TNT Tag</h3><p>Regiones marcadas con una varita, rondas con mecha y eliminación hasta que queda uno.</p>
+<h3>Tótems Locos</h3><p>Como las sillas musicales, pero con tótems.</p>
+<h3>Ruleta</h3><p>Animaciones por color con sonido y avisos en pantalla.</p>
+<h3>Palito de teletransporte</h3><p>Envía a quien golpees a unas coordenadas guardadas.</p>
+<h2>Detalles de juego</h2>
+<h3>Liberarse</h3><p>Al quedar aturdido o agarrado, el jugador pulsa la barra espaciadora para soltarse. El agarre de Reviil incluye además un juego de letras.</p>
+<h3>Cinemáticas</h3><p>La cámara recorre la arena o a los participantes antes de empezar, con los jugadores congelados.</p>
+<h3>Arenas</h3><p>El mod incluye dos estructuras de ruinas, una normal y una grande.</p>
+<h2>Comandos</h2>
+<ul>
+<li><code>/panel tiki_guardian</code>, <code>/panel hydra</code>, <code>/panel reviil</code>: controlar cada jefe.</li>
+<li><code>/bossvida</code> y <code>/hydravida</code>: ajustar la vida de los jefes.</li>
+<li><code>/tnttag</code> y <code>/totems</code>: dirigir los minijuegos.</li>
+<li><code>/ruleta</code> y <code>/aviso</code>: ruleta y mensajes en pantalla.</li>
+<li><code>/reviilintro</code> y <code>/reviilfases</code>: cinemática y fases de Reviil.</li>
+</ul>
+<h2 id="tecnica">Cómo está hecho</h2>
+<ul>
+<li>Entidades animadas con GeckoLib y estado sincronizado entre servidor y clientes.</li>
+<li>Paquetes de red propios para paneles, cinemáticas y minijuegos de teclado.</li>
+<li>Barras de jefe, overlays, partículas y comandos personalizados.</li>
+</ul>
+<h2>Reglas de los eventos</h2><h3>TNT Tag</h3><p>Hay un portador de TNT por cada 4 jugadores, como mínimo uno. La TNT se pasa golpeando, la mecha dura 30 segundos por defecto y salir de la región 5 segundos elimina.</p><h3>Tótems Locos</h3><p>En cada ronda aparecen tótems flotantes. Quien se queda sin uno queda eliminado, hasta que haya un ganador.</p><h3>Colores de la ruleta</h3><p>Amarillo, azul, morada, cian, naranja, rojo, rosa y verde.</p></section><section id="modelos"><h2 id="jefes">Jefes</h2>
+<article class="boss"><img src="img/tiki.png" alt="Tiki Guardian"><div><h3>Tiki Guardian</h3><p>Giro, embestida, golpes con ondas expansivas y tajo de espada, configurables desde un panel en el juego. Si suficientes jugadores pisan las placas a la vez, le cae un yunque gigante que lo aturde.</p></div></article>
+<article class="boss"><img src="img/hydra.png" alt="Cabeza de la Hydra"><div><h3>Hydra</h3><p>Tres fases por vida y tres etapas con una, dos y tres hidras que comparten barra. Solo recibe daño de flechas, y su rayo aturde y desordena el inventario.</p></div></article>
+<article class="boss"><img src="img/reviil.png" alt="Reviil"><div><h3>Reviil</h3><p>Varias formas, agarre con minijuego para liberarse, explosiones en anillos, ráfaga de disparos, falsa muerte y cinemática de entrada.</p></div></article>
+<div class="formas">
+<figure><img src="img/reviil_prime.png" alt="Reviil Prime"><figcaption>Reviil Prime</figcaption></figure>
+<figure><img src="img/reviil_primigenio.png" alt="Reviil Primigenio"><figcaption>Reviil Primigenio</figcaption></figure>
+</div>
+<h2>Ataques y formas</h2><h3>Tiki Guardian</h3><ul><li><strong>Giro:</strong> golpea a quienes estén cerca y los lanza hacia arriba.</li><li><strong>Embestida:</strong> encara al jugador más cercano y se lanza hacia delante.</li><li><strong>Golpes al torso:</strong> cada impacto crea una onda que se expande.</li><li><strong>Espada:</strong> un tajo en cono de 20 bloques hacia delante.</li></ul><h3>Hydra</h3><ul><li><strong>Golpe de cuerpo:</strong> se estrella hacia delante.</li><li><strong>Rugido:</strong> daña, ralentiza y empuja.</li><li><strong>Área:</strong> una línea de explosiones que avanza desde su base.</li><li><strong>Rayo:</strong> sigue lentamente al jugador más cercano y lo aturde.</li></ul><h3>Reviil</h3><ul><li><strong>Formas:</strong> Reviil, Prime, Primigenio, Desgastado y Esqueleto.</li><li><strong>Disparo:</strong> ráfaga de 5 segundos desde la ruleta.</li><li><strong>Agarre:</strong> sujeta y aprieta al jugador hasta que logra soltarse.</li></ul><h2 id="arena">Objetos de la pelea</h2>
+<div class="formas">
+<figure><img src="img/giant_anvil.png" alt="Yunque gigante"><figcaption>Yunque gigante que aturde al Tiki Guardian</figcaption></figure>
+<figure><img src="img/placa_tiki.png" alt="Placa tiki"><figcaption>Placa que los jugadores deben pisar</figcaption></figure>
+</div>
+<h2>Barras de jefe de la Hydra</h2>
+<p>Cada fase tiene su propia barra.</p>
+<img class="barra" src="img/hydra_bar_p1_full.png" alt="Barra de la fase 1">
+<img class="barra" src="img/hydra_bar_p2_full.png" alt="Barra de la fase 2">
+<img class="barra" src="img/hydra_bar_p3_full.png" alt="Barra de la fase 3">
+</section><section id="animaciones"><h2>Animaciones</h2><p>Vistas generadas a partir de los archivos de animación del mod.</p><div class="formas"><figure><img src="img/tiki_giro.webp" alt="Tiki Guardian: giro" loading="lazy"><figcaption>Tiki Guardian: giro</figcaption></figure><figure><img src="img/tiki_golpe.webp" alt="Tiki Guardian: golpes" loading="lazy"><figcaption>Tiki Guardian: golpes</figcaption></figure><figure><img src="img/tiki_caminar.webp" alt="Tiki Guardian: caminar" loading="lazy"><figcaption>Tiki Guardian: caminar</figcaption></figure><figure><img src="img/reviil_pisoton.webp" alt="Reviil: pisotón y cola" loading="lazy"><figcaption>Reviil: pisotón y cola</figcaption></figure></div></section></main>
+<script>
+if('IntersectionObserver' in window){
+  document.documentElement.classList.add('js');
+  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}));
+  document.querySelectorAll('.boss,.formas,h2').forEach(el=>{el.classList.add('ver');o.observe(el)});
+}
+</script>
+<script>
+function pestana(){
+  const id=['proyectos','modelos','animaciones'].includes(location.hash.slice(1))?location.hash.slice(1):'proyectos';
+  document.querySelectorAll('main section').forEach(x=>x.hidden=x.id!==id);
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+addEventListener('hashchange',()=>{pestana();scrollTo(0,0)});pestana();
+</script>
+</body>
+</html>
